@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kemi Adeoye - Product Manager | Fintech & Marketplace Specialist</title>
+    <meta name="description" content="Product Manager specializing in fintech and marketplace products. Building solutions from 0-to-1 for underserved communities.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script type="module">
+        import React, { useState } from 'https://esm.sh/react@18.2.0';
+        import ReactDOM from 'https://esm.sh/react-dom@18.2.0/client';
+        
+        // Simple icon components
+        const Mail = () => React.createElement('svg', { 
+            xmlns: "http://www.w3.org/2000/svg", 
+            width: "20", 
+            height: "20", 
+            viewBox: "0 0 24 24", 
+            fill: "none", 
+            stroke: "currentColor", 
+            strokeWidth: "2", 
+            strokeLinecap: "round", 
+            strokeLinejoin: "round" 
+        },
+            React.createElement('rect', { width: "20", height: "16", x: "2", y: "4", rx: "2" }),
+            React.createElement('path', { d: "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" })
+        );
+
+        const Linkedin = () => React.createElement('svg', { 
+            xmlns: "http://www.w3.org/2000/svg", 
+            width: "20", 
+            height: "20", 
+            viewBox: "0 0 24 24", 
+            fill: "none", 
+            stroke: "currentColor", 
+            strokeWidth: "2", 
+            strokeLinecap: "round", 
+            strokeLinejoin: "round" 
+        },
+            React.createElement('path', { d: "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" }),
+            React.createElement('rect', { width: "4", height: "12", x: "2", y: "9" }),
+            React.createElement('circle', { cx: "4", cy: "4", r: "2" })
+        );
+
+        const ExternalLink = () => React.createElement('svg', { 
+            xmlns: "http://www.w3.org/2000/svg", 
+            width: "16", 
+            height: "16", 
+            viewBox: "0 0 24 24", 
+            fill: "none", 
+            stroke: "currentColor", 
+            strokeWidth: "2", 
+            strokeLinecap: "round", 
+            strokeLinejoin: "round" 
+        },
+            React.createElement('path', { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }),
+            React.createElement('polyline', { points: "15 3 21 3 21 9" }),
+            React.createElement('line', { x1: "10", x2: "21", y1: "14", y2: "3" })
+        );
+
+        const Menu = () => React.createElement('svg', { 
+            xmlns: "http://www.w3.org/2000/svg", 
+            width: "24", 
+            height: "24", 
+            viewBox: "0 0 24 24", 
+            fill: "none", 
+            stroke: "currentColor", 
+            strokeWidth: "2", 
+            strokeLinecap: "round", 
+            strokeLinejoin: "round" 
+        },
+            React.createElement('line', { x1: "4", x2: "20", y1: "12", y2: "12" }),
+            React.createElement('line', { x1: "4", x2: "20", y1: "6", y2: "6" }),
+            React.createElement('line', { x1: "4", x2: "20", y1: "18", y2: "18" })
+        );
+
+        const X = () => React.createElement('svg', { 
+            xmlns: "http://www.w3.org/2000/svg", 
+            width: "24", 
+            height: "24", 
+            viewBox: "0 0 24 24", 
+            fill: "none", 
+            stroke: "currentColor", 
+            strokeWidth: "2", 
+            strokeLinecap: "round", 
+            strokeLinejoin: "round" 
+        },
+            React.createElement('path', { d: "M18 6 6 18" }),
+            React.createElement('path', { d: "m6 6 12 12" })
+        );
+
+        const ChevronDown = ({ className }) => React.createElement('svg', { 
+            xmlns: "http://www.w3.org/2000/svg", 
+            width: "24", 
+            height: "24", 
+            viewBox: "0 0 24 24", 
+            fill: "none", 
+            stroke: "currentColor", 
+            strokeWidth: "2", 
+            strokeLinecap: "round", 
+            strokeLinejoin: "round",
+            className: className
+        },
+            React.createElement('path', { d: "m6 9 6 6 6-6" })
+        );
+
+        function Portfolio() {
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+            const [expandedProject, setExpandedProject] = useState(null);
+
+            const toggleProject = (projectId) => {
+                setExpandedProject(expandedProject === projectId ? null : projectId);
+            };
+
+            return React.createElement('div', { className: 'min-h-screen bg-white' },
+                // Navigation
+                React.createElement('nav', { className: 'fixed top-0 w-full bg-white/95 backdrop-blur-sm shadow-sm z-50' },
+                    React.createElement('div', { className: 'max-w-6xl mx-auto px-6 py-4' },
+                        React.createElement('div', { className: 'flex items-center justify-between' },
+                            React.createElement('h1', { className: 'text-2xl font-bold text-gray-900' }, 'Kemi Adeoye'),
+                            React.createElement('div', { className: 'hidden md:flex items-center space-x-8' },
+                                React.createElement('a', { href: '#about', className: 'text-gray-600 hover:text-blue-600 transition' }, 'About'),
+                                React.createElement('a', { href: '#projects', className: 'text-gray-600 hover:text-blue-600 transition' }, 'Projects'),
+                                React.createElement('a', { href: '#skills', className: 'text-gray-600 hover:text-blue-600 transition' }, 'Skills'),
+                                React.createElement('a', { href: '#contact', className: 'text-gray-600 hover:text-blue-600 transition' }, 'Contact')
+                            ),
+                            React.createElement('button', { 
+                                className: 'md:hidden',
+                                onClick: () => setMobileMenuOpen(!mobileMenuOpen)
+                            }, mobileMenuOpen ? React.createElement(X) : React.createElement(Menu))
+                        ),
+                        mobileMenuOpen && React.createElement('div', { className: 'md:hidden mt-4 pb-4 space-y-3' },
+                            React.createElement('a', { href: '#about', className: 'block text-gray-600 hover:text-blue-600', onClick: () => setMobileMenuOpen(false) }, 'About'),
+                            React.createElement('a', { href: '#projects', className: 'block text-gray-600 hover:text-blue-600', onClick: () => setMobileMenuOpen(false) }, 'Projects'),
+                            React.createElement('a', { href: '#skills', className: 'block text-gray-600 hover:text-blue-600', onClick: () => setMobileMenuOpen(false) }, 'Skills'),
+                            React.createElement('a', { href: '#contact', className: 'block text-gray-600 hover:text-blue-600', onClick: () => setMobileMenuOpen(false) }, 'Contact')
+                        )
+                    )
+                ),
+
+                // Hero Section
+                React.createElement('section', { className: 'pt-32 pb-20 px-6 gradient-bg' },
+                    React.createElement('div', { className: 'max-w-6xl mx-auto' },
+                        React.createElement('div', { className: 'max-w-3xl' },
+                            React.createElement('h2', { className: 'text-5xl md:text-6xl font-bold text-gray-900 mb-6' },
+                                'Product Manager | Fintech & Marketplace Specialist'
+                            ),
+                            React.createElement('p', { className: 'text-xl text-gray-600 mb-8 leading-relaxed' },
+                                'Building user-centric products from 0-to-1 in fintech and marketplace spaces. 6+ years driving growth, managing partnerships, and launching products that serve underserved communities.'
+                            ),
+                            React.createElement('div', { className: 'flex flex-wrap gap-4' },
+                                React.createElement('a', { 
+                                    href: '#projects',
+                                    className: 'bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition'
+                                }, 'View My Work'),
+                                React.createElement('a', {
+                                    href: '#contact',
+                                    className: 'border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition'
+                                }, 'Get In Touch')
+                            )
+                        )
+                    )
+                ),
+
+                // About Section
+                React.createElement('section', { id: 'about', className: 'py-20 px-6 bg-white' },
+                    React.createElement('div', { className: 'max-w-4xl mx-auto' },
+                        React.createElement('h3', { className: 'text-3xl font-bold text-gray-900 mb-8' }, 'About Me'),
+                        React.createElement('div', { className: 'space-y-4 text-gray-600 text-lg' },
+                            React.createElement('p', null,
+                                "I'm a Product Manager and entrepreneur passionate about building inclusive fintech and marketplace products. I hold an M.Sc. in Technology Management and Entrepreneurship from the University of New Brunswick, where my research focused on immigrant financial inclusion."
+                            ),
+                            React.createElement('p', null,
+                                "My approach to product management centers on understanding real user pain points and building solutions that create measurable impact. I specialize in taking products from 0-to-1, particularly in complex environments where regulatory compliance, fraud prevention, and cross-functional collaboration are critical."
+                            ),
+                            React.createElement('p', null,
+                                "Throughout my career, I've launched virtual payment cards that increased revenue by 13%, co-founded a peer-to-peer currency exchange platform, and built operational tools that streamlined processes for finance and operations teams. Currently, I'm building Matakai, an AI-powered platform helping immigrants navigate their journey with confidence."
+                            ),
+                            React.createElement('p', null,
+                                "I thrive in environments where I can bridge the gap between business strategy, user needs, and technical execution—bringing products to market that solve real problems for underserved communities."
+                            )
+                        )
+                    )
+                ),
+
+                // Featured Projects
+                React.createElement('section', { id: 'projects', className: 'py-20 px-6 bg-gray-50' },
+                    React.createElement('div', { className: 'max-w-6xl mx-auto' },
+                        React.createElement('h3', { className: 'text-3xl font-bold text-gray-900 mb-12' }, 'Featured Projects'),
+
+                        // Matakai
+                        React.createElement('div', { className: 'bg-white rounded-xl shadow-lg p-8 mb-8 hover:shadow-xl transition' },
+                            React.createElement('div', { className: 'flex items-start justify-between mb-4' },
+                                React.createElement('div', null,
+                                    React.createElement('h4', { className: 'text-2xl font-bold text-gray-900 mb-2' }, 'Matakai'),
+                                    React.createElement('p', { className: 'text-blue-600 font-semibold mb-2' }, 'Founder | 2024 - Present'),
+                                    React.createElement('a', { 
+                                        href: 'https://matakai.com/feed',
+                                        target: '_blank',
+                                        rel: 'noopener noreferrer',
+                                        className: 'text-blue-600 hover:underline inline-flex items-center gap-1'
+                                    }, 'matakai.com ', React.createElement(ExternalLink))
+                                )
+                            ),
+                            React.createElement('div', { className: 'space-y-4 text-gray-600' },
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'The Problem'),
+                                    React.createElement('p', null, 'Immigrants face persistent challenges in accessing reliable, relevant, and actionable information to successfully navigate their journeys. Information is fragmented across countless sources, making it difficult to make informed decisions.')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'The Solution'),
+                                    React.createElement('p', null, 'Matakai is an online platform designed to empower immigrants by providing them with user-driven information on every step of their journey—from immigration pathways to settling in their new homes. Users can ask questions, share their stories, and connect with other immigrants.')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'My Role'),
+                                    React.createElement('p', null, 'As founder, I lead product strategy, development, and go-to-market efforts. This includes defining the product vision, conducting user research with immigrant communities, building and iterating on features, and establishing partnerships to ensure comprehensive, trustworthy content.')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'Value Delivered'),
+                                    React.createElement('p', null, 'Matakai bridges the gap between fragmented sources, helping users make informed decisions throughout their immigration journey by leveraging the experiences of others in the community.')
+                                )
+                            )
+                        ),
+
+                        // Zedda
+                        React.createElement('div', { className: 'bg-white rounded-xl shadow-lg p-8 mb-8 hover:shadow-xl transition' },
+                            React.createElement('div', { className: 'flex items-start justify-between mb-4' },
+                                React.createElement('div', null,
+                                    React.createElement('h4', { className: 'text-2xl font-bold text-gray-900 mb-2' }, 'Zedda (FX-Pal)'),
+                                    React.createElement('p', { className: 'text-blue-600 font-semibold mb-2' }, 'Co-founder & Senior Product Manager | 2023 - Present'),
+                                    React.createElement('a', { 
+                                        href: 'https://www.zedda.co/',
+                                        target: '_blank',
+                                        rel: 'noopener noreferrer',
+                                        className: 'text-blue-600 hover:underline inline-flex items-center gap-1'
+                                    }, 'zedda.co ', React.createElement(ExternalLink))
+                                )
+                            ),
+                            React.createElement('div', { className: 'space-y-4 text-gray-600' },
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'The Problem'),
+                                    React.createElement('p', null, 'Freelancers, remote workers, and expatriates in Africa struggle to exchange foreign earnings into local currencies without facing fraud, poor exchange rates, or hidden costs. Traditional options are often insecure or prohibitively expensive.')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'The Solution'),
+                                    React.createElement('p', null, 'Zedda is a secure, peer-to-peer digital marketplace that allows users to buy and sell foreign currency in exchange for local currency. Through an escrow-based system, KYC/AML compliance, and an intuitive web/mobile platform, we provide secure transactions, fair exchange rates driven by marketplace dynamics, and full regulatory compliance.')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'My Role'),
+                                    React.createElement('p', null, 'As co-founder and Senior Product Manager, I lead product strategy and execution across the full product lifecycle. This includes defining the escrow mechanism, overseeing KYC/AML compliance implementation, designing the marketplace dynamics, and managing cross-functional teams to deliver a secure and intuitive platform.')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'Target Audience'),
+                                    React.createElement('p', null, 'Freelancers and remote workers, expatriates, digital entrepreneurs, and B2B clients (coming soon).')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'Value Delivered'),
+                                    React.createElement('p', null, 'We provide a secure, affordable, and transparent currency exchange experience, helping users protect their earnings and access liquidity without fear of fraud or hidden costs.')
+                                )
+                            )
+                        ),
+
+                        // PagaCard
+                        React.createElement('div', { className: 'bg-white rounded-xl shadow-lg p-8 mb-8 hover:shadow-xl transition' },
+                            React.createElement('div', { className: 'flex items-start justify-between mb-4' },
+                                React.createElement('div', null,
+                                    React.createElement('h4', { className: 'text-2xl font-bold text-gray-900 mb-2' }, 'PagaCard - Virtual & Physical Payment Cards'),
+                                    React.createElement('p', { className: 'text-blue-600 font-semibold mb-2' }, 'Product Manager | 2020 - 2022'),
+                                    React.createElement('a', { 
+                                        href: 'https://www.mypaga.com/',
+                                        target: '_blank',
+                                        rel: 'noopener noreferrer',
+                                        className: 'text-blue-600 hover:underline inline-flex items-center gap-1'
+                                    }, 'mypaga.com ', React.createElement(ExternalLink))
+                                )
+                            ),
+                            React.createElement('div', { className: 'space-y-4 text-gray-600' },
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'The Problem'),
+                                    React.createElement('p', null, 'Paga users needed a simple, safe, and fast way to make online transactions, but lacked access to reliable virtual and physical card solutions integrated with their existing Paga wallet.')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'The Solution'),
+                                    React.createElement('p', null, 'The Paga virtual card is an alternative card designed for simple, safer, and faster online transactions. I developed both virtual and physical cards from ideation to launch, creating a complete 0-to-1 product.')
+                                ),
+                                React.createElement('div', null,
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'My Role & Approach'),
+                                    React.createElement('ul', { className: 'list-disc list-inside space-y-2 ml-4' },
+                                        React.createElement('li', null, 'Managed strategic partnership with BIN Sponsor, payment processors, and card network (VISA)'),
+                                        React.createElement('li', null, 'Oversaw operational processes for finance and customer operations, including dispute resolution, card issuance, inventory management, and delivery'),
+                                        React.createElement('li', null, 'Worked closely with the risk team to ensure audit readiness and regulatory alignment'),
+                                        React.createElement('li', null, 'Defined and implemented API integration with third-party companies for seamless payment management'),
+                                        React.createElement('li', null, 'Defined north star metrics, product roadmaps, and quarterly strategies through cross-functional workshops')
+                                    )
+                                ),
+                                React.createElement('div', { className: 'bg-blue-50 p-4 rounded-lg' },
+                                    React.createElement('h5', { className: 'font-semibold text-gray-900 mb-2' }, 'Impact'),
+                                    React.createElement('ul', { className: 'space-y-1' },
+                                        React.createElement('li', { className: 'text-gray-900' }, 
+                                            React.createElement('span', { className: 'font-bold text-blue-600' }, '+13%'), ' revenue increase by Q3 post-launch'
+                                        ),
+                                        React.createElement('li', { className: 'text-gray-900' }, 
+                                            React.createElement('span', { className: 'font-bold text-blue-600' }, '+12%'), ' improvement in customer retention'
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                ),
+
+                // Additional Projects
+                React.createElement('section', { className: 'py-20 px-6 bg-white' },
+                    React.createElement('div', { className: 'max-w-6xl mx-auto' },
+                        React.createElement('h3', { className: 'text-3xl font-bold text-gray-900 mb-12' }, 'Additional Projects & Experience'),
+                        React.createElement('div', { className: 'space-y-6' },
+                            
+                            // Emergency Float
+                            React.createElement('div', { className: 'border border-gray-200 rounded-lg p-6 hover:border-blue-300 transition' },
+                                React.createElement('button', { 
+                                    onClick: () => toggleProject('float'),
+                                    className: 'w-full flex items-center justify-between text-left'
+                                },
+                                    React.createElement('div', null,
+                                        React.createElement('h4', { className: 'text-xl font-bold text-gray-900' }, 'Paga Emergency Float Service'),
+                                        React.createElement('p', { className: 'text-gray-600 mt-1' }, 'Product Manager | 2020-2022')
+                                    ),
+                                    React.createElement(ChevronDown, { className: `transform transition-transform ${expandedProject === 'float' ? 'rotate-180' : ''}` })
+                                ),
+                                expandedProject === 'float' && React.createElement('div', { className: 'mt-4 pt-4 border-t border-gray-200 text-gray-600 space-y-3' },
+                                    React.createElement('p', null, "Remodeled and launched an emergency float (soft loans) service for Paga's agent network on the agent mobile app."),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Impact:'), ' Led to a 16% increase in revenue by enabling agents to maintain liquidity and continue serving customers during cash flow gaps.'),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Key Activities:'), ' Defined product requirements, collaborated with finance and risk teams on loan parameters, and worked with engineering to integrate the feature into the agent app.')
+                                )
+                            ),
+
+                            // Operations Module
+                            React.createElement('div', { className: 'border border-gray-200 rounded-lg p-6 hover:border-blue-300 transition' },
+                                React.createElement('button', { 
+                                    onClick: () => toggleProject('ops'),
+                                    className: 'w-full flex items-center justify-between text-left'
+                                },
+                                    React.createElement('div', null,
+                                        React.createElement('h4', { className: 'text-xl font-bold text-gray-900' }, 'PagaCard Operations Module'),
+                                        React.createElement('p', { className: 'text-gray-600 mt-1' }, 'Product Manager | 2020-2022')
+                                    ),
+                                    React.createElement(ChevronDown, { className: `transform transition-transform ${expandedProject === 'ops' ? 'rotate-180' : ''}` })
+                                ),
+                                expandedProject === 'ops' && React.createElement('div', { className: 'mt-4 pt-4 border-t border-gray-200 text-gray-600 space-y-3' },
+                                    React.createElement('p', null, 'Created an internal operations module to manage and track the ordering and delivery of cards to customers, serving finance, customer experience, and operations teams.'),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Value:'), ' Streamlined card fulfillment processes, improved visibility across teams, and reduced manual tracking errors.'),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Approach:'), ' Conducted stakeholder workshops to understand pain points, designed workflows for inventory management and delivery tracking, and coordinated with engineering for implementation.')
+                                )
+                            ),
+
+                            // Reconciliation Tool
+                            React.createElement('div', { className: 'border border-gray-200 rounded-lg p-6 hover:border-blue-300 transition' },
+                                React.createElement('button', { 
+                                    onClick: () => toggleProject('recon'),
+                                    className: 'w-full flex items-center justify-between text-left'
+                                },
+                                    React.createElement('div', null,
+                                        React.createElement('h4', { className: 'text-xl font-bold text-gray-900' }, 'Automated Reconciliation Tool'),
+                                        React.createElement('p', { className: 'text-gray-600 mt-1' }, 'Product Manager | 2020-2022')
+                                    ),
+                                    React.createElement(ChevronDown, { className: `transform transition-transform ${expandedProject === 'recon' ? 'rotate-180' : ''}` })
+                                ),
+                                expandedProject === 'recon' && React.createElement('div', { className: 'mt-4 pt-4 border-t border-gray-200 text-gray-600 space-y-3' },
+                                    React.createElement('p', null, 'Built an internal tool to automatically process chargebacks between Paga and its business partners for the finance department.'),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Impact:'), ' Eliminated manual reconciliation processes, reduced processing time, and improved accuracy in financial reporting.'),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Technical Complexity:'), ' Required integration with multiple partner systems and robust error handling for edge cases in transaction disputes.')
+                                )
+                            ),
+
+                            // Konga Food
+                            React.createElement('div', { className: 'border border-gray-200 rounded-lg p-6 hover:border-blue-300 transition' },
+                                React.createElement('button', { 
+                                    onClick: () => toggleProject('konga'),
+                                    className: 'w-full flex items-center justify-between text-left'
+                                },
+                                    React.createElement('div', null,
+                                        React.createElement('h4', { className: 'text-xl font-bold text-gray-900' }, 'Konga Food - Online Food Delivery'),
+                                        React.createElement('p', { className: 'text-gray-600 mt-1' }, 'Product Manager | 2018-2020')
+                                    ),
+                                    React.createElement(ChevronDown, { className: `transform transition-transform ${expandedProject === 'konga' ? 'rotate-180' : ''}` })
+                                ),
+                                expandedProject === 'konga' && React.createElement('div', { className: 'mt-4 pt-4 border-t border-gray-200 text-gray-600 space-y-3' },
+                                    React.createElement('p', null, "Led product development for Konga's on-demand food delivery platform, similar to SkipTheDishes or DoorDash."),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Key Achievement:'), " Successfully integrated Konga's existing delivery app with the food ordering platform for seamless end-to-end delivery management."),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Learning:'), ' Gained valuable experience in logistics coordination, marketplace dynamics, and managing complex integrations between ordering and fulfillment systems.')
+                                )
+                            ),
+
+                            // UNB Project
+                            React.createElement('div', { className: 'border border-gray-200 rounded-lg p-6 hover:border-blue-300 transition' },
+                                React.createElement('button', { 
+                                    onClick: () => toggleProject('unb'),
+                                    className: 'w-full flex items-center justify-between text-left'
+                                },
+                                    React.createElement('div', null,
+                                        React.createElement('h4', { className: 'text-xl font-bold text-gray-900' }, 'Credit History Transfer Platform'),
+                                        React.createElement('p', { className: 'text-gray-600 mt-1' }, 'University of New Brunswick | M.Sc. Research Project')
+                                    ),
+                                    React.createElement(ChevronDown, { className: `transform transition-transform ${expandedProject === 'unb' ? 'rotate-180' : ''}` })
+                                ),
+                                expandedProject === 'unb' && React.createElement('div', { className: 'mt-4 pt-4 border-t border-gray-200 text-gray-600 space-y-3' },
+                                    React.createElement('p', null, 'Researched challenges immigrants face when transferring credit history to Canada and designed a solution architecture for cross-border credit verification.'),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Learning:'), ' Deepened understanding of regulatory barriers, financial inclusion challenges, and immigrant pain points—insights that continue to inform my product work today, particularly with Matakai.'),
+                                    React.createElement('p', null, React.createElement('strong', null, 'Academic Foundation:'), ' This research laid the groundwork for my continued focus on building products that serve immigrant communities.')
+                                )
+                            )
+                        )
+                    )
+                ),
+
+                // Skills Section
+                React.createElement('section', { id: 'skills', className: 'py-20 px-6 bg-gray-50' },
+                    React.createElement('div', { className: 'max-w-6xl mx-auto' },
+                        React.createElement('h3', { className: 'text-3xl font-bold text-gray-900 mb-12' }, 'Skills & Expertise'),
+                        React.createElement('div', { className: 'grid md:grid-cols-2 lg:grid-cols-3 gap-8' },
+                            React.createElement('div', null,
+                                React.createElement('h4', { className: 'font-bold text-gray-900 mb-4' }, 'Product Management'),
+                                React.createElement('ul', { className: 'space-y-2 text-gray-600' },
+                                    React.createElement('li', null, '0-to-1 Product Development'),
+                                    React.createElement('li', null, 'Product Strategy & Roadmapping'),
+                                    React.createElement('li', null, 'User Research & Discovery'),
+                                    React.createElement('li', null, 'Growth & Retention Strategies'),
+                                    React.createElement('li', null, 'Metrics Definition & Analysis'),
+                                    React.createElement('li', null, 'Cross-functional Leadership')
+                                )
+                            ),
+                            React.createElement('div', null,
+                                React.createElement('h4', { className: 'font-bold text-gray-900 mb-4' }, 'Domain Expertise'),
+                                React.createElement('ul', { className: 'space-y-2 text-gray-600' },
+                                    React.createElement('li', null, 'Fintech & Payments'),
+                                    React.createElement('li', null, 'Marketplace/Platform Products'),
+                                    React.createElement('li', null, 'Regulatory Compliance (KYC/AML)'),
+                                    React.createElement('li', null, 'Fraud Prevention & Risk Management'),
+                                    React.createElement('li', null, 'Partnership Management'),
+                                    React.createElement('li', null, 'B2B & B2C Products')
+                                )
+                            ),
+                            React.createElement('div', null,
+                                React.createElement('h4', { className: 'font-bold text-gray-900 mb-4' }, 'Technical & Tools'),
+                                React.createElement('ul', { className: 'space-y-2 text-gray-600' },
+                                    React.createElement('li', null, 'API Integration & Management'),
+                                    React.createElement('li', null, 'Product Analytics Tools'),
+                                    React.createElement('li', null, 'Agile/Scrum Methodologies'),
+                                    React.createElement('li', null, 'Wireframing & Prototyping'),
+                                    React.createElement('li', null, 'SQL & Data Analysis'),
+                                    React.createElement('li', null, 'A/B Testing & Experimentation')
+                                )
+                            )
+                        )
+                    )
+                ),
+
+                // Contact Section
+                React.createElement('section', { id: 'contact', className: 'py-20 px-6 bg-white' },
+                    React.createElement('div', { className: 'max-w-4xl mx-auto text-center' },
+                        React.createElement('h3', { className: 'text-3xl font-bold text-gray-900 mb-6' }, "Let's Connect"),
+                        React.createElement('p', { className: 'text-xl text-gray-600 mb-8' },
+                            "I'm always interested in discussing product opportunities, collaboration, or simply connecting with fellow product enthusiasts."
+                        ),
+                        React.createElement('div', { className: 'flex flex-col sm:flex-row items-center justify-center gap-6' },
+                            React.createElement('a', { 
+                                href: 'mailto:oluwakemiadeoye68@gmail.com',
+                                className: 'inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition'
+                            },
+                                React.createElement(Mail),
+                                'Email Me'
+                            ),
+                            React.createElement('a', { 
+                                href: 'https://www.linkedin.com/in/oluwakemi-adeoye/',
+                                target: '_blank',
+                                rel: 'noopener noreferrer',
+                                className: 'inline-flex items-center gap-2 border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition'
+                            },
+                                React.createElement(Linkedin),
+                                'LinkedIn'
+                            )
+                        )
+                    )
+                ),
+
+                // Footer
+                React.createElement('footer', { className: 'bg-gray-900 text-gray-400 py-8 px-6' },
+                    React.createElement('div', { className: 'max-w-6xl mx-auto text-center' },
+                        React.createElement('p', null, `© ${new Date().getFullYear()} Kemi Adeoye. All rights reserved.`)
+                    )
+                )
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('app'));
+        root.render(React.createElement(Portfolio));
+    </script>
+</body>
+</html>
